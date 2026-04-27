@@ -185,7 +185,7 @@ class API(object):
                 connect_success = True
             except Exception as e:
                 traceback.print_tb(e.__traceback__)
-                print(e)
+                log.logger.debug(str(e))
 
                 if self.config.host == data_type.HOST.PTT1:
                     log.logger.info(i18n.connect, i18n.PTT, i18n.fail)
@@ -286,7 +286,7 @@ class API(object):
                 pass
             except Exception as e:
                 traceback.print_tb(e.__traceback__)
-                print(e)
+                log.logger.debug(str(e))
                 msg = msg.encode('utf-8', 'replace')
 
             if is_secret:

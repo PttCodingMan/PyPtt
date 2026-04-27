@@ -218,8 +218,8 @@ def parse_query_post(api, ori_screen):
         cursor_line = [line for line in ori_screen.split(
             '\n') if line.strip().startswith(api.cursor)][0]
     except Exception as e:
-        print(api.cursor)
-        print(ori_screen)
+        log.logger.debug('cursor', api.cursor)
+        log.logger.debug('ori_screen', ori_screen)
         raise e
 
     post_author = cursor_line
